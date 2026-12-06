@@ -1,0 +1,6 @@
+{
+  "name": "Escala 14x14",
+  "description": "Painel operacional de escala 14x14 para Turnos A e B com embarque e desembarque às quintas-feiras, calendário interativo, consulta de feriados e exportação ICS/CSV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
