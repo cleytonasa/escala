@@ -55,7 +55,7 @@ function InstallGuideModal({ open, defaultTab, onClose }: InstallGuideModalProps
         <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
-              src="/pwa-192x192.png"
+              src="./pwa-192x192.png"
               alt="Ícone Escala TSI"
               className="w-10 h-10 rounded-xl shrink-0 border border-slate-200 dark:border-slate-700"
             />
@@ -284,7 +284,7 @@ export function PWAInstallBanner() {
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <img
-              src="/pwa-192x192.png"
+              src="./pwa-192x192.png"
               alt="Escala TSI"
               className="w-9 h-9 rounded-lg shrink-0 border border-slate-200 dark:border-slate-700"
             />
