@@ -1,0 +1,16 @@
+AddType application/manifest+json .webmanifest
+AddType text/javascript .js .mjs
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Serve the precompiled production build from site-pronto/ automatically
+  # when this repository is pulled directly into a web folder (e.g. public/escala/)
+  RewriteRule ^$ site-pronto/index.html [L]
+  RewriteRule ^index\.html$ site-pronto/index.html [L]
+
+  RewriteCond %{REQUEST_URI} !site-pronto/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)$ site-pronto/$1 [L]
+</IfModule>
