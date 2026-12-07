@@ -22,10 +22,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: './',
-          name: 'Escala TSI — Turnos A e B',
+          name: 'Escala — Setor de Operações Turnos A e B',
           short_name: 'Escala TSI',
           description:
-            'Painel operacional de escala 14x14 para Turnos A e B com embarque, desembarque e tábua de marés.',
+            'Painel de escala para Turnos A e B Setor de Operações, calendário interativo, consulta de feriados.',
           theme_color: '#0f172a',
           background_color: '#f8fafc',
           display: 'standalone',
