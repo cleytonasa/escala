@@ -56,7 +56,7 @@ function InstallGuideModal({ open, defaultTab, onClose }: InstallGuideModalProps
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="./pwa-192x192.png"
-              alt="Ícone Escala TSI"
+              alt="Ícone Setor de Operações — Turnos A e B"
               className="w-10 h-10 rounded-xl shrink-0 border border-slate-200 dark:border-slate-700"
             />
             <div className="min-w-0">
@@ -64,10 +64,10 @@ function InstallGuideModal({ open, defaultTab, onClose }: InstallGuideModalProps
                 id="pwa-install-title"
                 className="text-base font-semibold text-slate-900 dark:text-slate-100 truncate"
               >
-                Instalar Escala TSI
+                Setor de Operações — Turnos A e B
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                Acesso rápido e offline na tela inicial
+                Instale na tela inicial para acesso rápido e offline
               </p>
             </div>
           </div>
@@ -143,7 +143,7 @@ function InstallGuideModal({ open, defaultTab, onClose }: InstallGuideModalProps
                   <span className="font-semibold text-slate-900 dark:text-slate-100">
                     3. Toque em “Adicionar”
                   </span>{' '}
-                  no canto superior direito. O ícone <strong>Escala TSI</strong> aparecerá como aplicativo no seu iPhone.
+                  no canto superior direito. O ícone <strong>Operações</strong> aparecerá como aplicativo no seu iPhone.
                 </p>
               </div>
             </>
@@ -285,12 +285,12 @@ export function PWAInstallBanner() {
           <div className="flex items-center gap-2.5 min-w-0">
             <img
               src="./pwa-192x192.png"
-              alt="Escala TSI"
+              alt="Setor de Operações — Turnos A e B"
               className="w-9 h-9 rounded-lg shrink-0 border border-slate-200 dark:border-slate-700"
             />
             <div className="min-w-0">
               <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-                Instalar Escala TSI
+                Setor de Operações — Turnos A e B
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                 {isIOS

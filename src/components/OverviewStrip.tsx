@@ -33,6 +33,16 @@ export function OverviewStrip({
   const personalIsOnboard = todayInfo.onboardShift === personalShift;
   const nextChangeoverTides = getDayTides(todayInfo.nextChangeoverDate);
 
+  const daysRemaining = personalNext.daysUntil;
+  const countdownLabel =
+    personalNext.type === 'disembark'
+      ? daysRemaining === 1
+        ? 'Resta 1 dia para o fim do embarque'
+        : `Restam ${daysRemaining} dias para o fim do embarque`
+      : daysRemaining === 1
+      ? 'Falta 1 dia para o embarque'
+      : `Faltam ${daysRemaining} dias para o embarque`;
+
   return (
     <section
       aria-label="Resumo operacional de hoje"
@@ -67,7 +77,7 @@ export function OverviewStrip({
         {/* KPI 3 (placed 2nd on mobile for tight 2-col Row 1, 3rd on md+) */}
         <div className="p-3 sm:p-4 xl:p-5 border-b border-slate-200 dark:border-slate-800 md:border-b-0 md:order-3 flex flex-col justify-between gap-1 sm:gap-2">
           <div className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
-            {myShift === 'ALL' ? 'Turno ativo' : `Meu turno · ${personalName}`}
+            {myShift === 'ALL' ? `Turno ativo · ${personalName}` : `Meu turno · ${personalName}`}
           </div>
           <div className="flex items-baseline justify-between gap-1.5">
             <span className="text-base sm:text-xl xl:text-2xl font-semibold tracking-tight font-display text-slate-900 dark:text-slate-100 truncate">
@@ -79,16 +89,21 @@ export function OverviewStrip({
                 ? 'Embarcado'
                 : 'Folga'}
             </span>
-            <span className="font-mono tabular-nums text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
-              {personalNext.daysUntil}d
+            <span className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
+              {daysRemaining}d
             </span>
           </div>
-          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
-            {personalNext.type === 'disembark' ? 'Desemb.' : 'Emb.'}{' '}
-            <span className="font-mono tabular-nums text-slate-700 dark:text-slate-300">
-              <span className="sm:hidden">{formatShortDateBR(personalNext.dateStr)}</span>
-              <span className="hidden sm:inline">{formatDateBR(personalNext.dateStr)}</span>
-            </span>
+          <div className="space-y-0.5">
+            <div className="text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300 leading-snug">
+              {countdownLabel}
+            </div>
+            <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+              {personalNext.type === 'disembark' ? 'Desemb.' : 'Emb.'}{' '}
+              <span className="font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                <span className="sm:hidden">{formatShortDateBR(personalNext.dateStr)}</span>
+                <span className="hidden sm:inline">{formatDateBR(personalNext.dateStr)}</span>
+              </span>
+            </div>
           </div>
         </div>
 

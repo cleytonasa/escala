@@ -11790,26 +11790,6 @@ var EllipsisVertical = createLucideIcon("ellipsis-vertical", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Menu = createLucideIcon("menu", [
-	["path", {
-		d: "M4 5h16",
-		key: "1tepv9"
-	}],
-	["path", {
-		d: "M4 12h16",
-		key: "1lakjw"
-	}],
-	["path", {
-		d: "M4 19h16",
-		key: "1djgab"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Moon = createLucideIcon("moon", [["path", {
 	d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
 	key: "kfwtm"
@@ -14657,14 +14637,8 @@ function MonthlyCalendar({ year, monthIndex, selectedDate, todayStr, myShift, co
 										]
 									});
 								})() : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: `text-[10px] sm:text-[11px] font-medium truncate ${dimmedByMyShift ? "text-slate-400 dark:text-slate-500" : isB ? "text-amber-800 dark:text-amber-300 font-semibold" : "text-blue-700 dark:text-blue-300 font-semibold"}`,
-									children: dimmedByMyShift ? "Folga" : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "sm:hidden",
-										children: isB ? "T. B" : "T. A"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "hidden sm:inline",
-										children: isB ? shiftBName : shiftAName
-									})] })
+									className: `text-[9px] tracking-tighter sm:text-[11px] sm:tracking-normal font-medium whitespace-nowrap ${dimmedByMyShift ? "text-slate-400 dark:text-slate-500" : isB ? "text-amber-800 dark:text-amber-300 font-semibold" : "text-blue-700 dark:text-blue-300 font-semibold"}`,
+									children: dimmedByMyShift ? "Folga" : isB ? shiftBName : shiftAName
 								})
 							})
 						]
@@ -14684,6 +14658,8 @@ function OverviewStrip({ todayInfo, myShift, config, onJumpToDate }) {
 	const personalNext = getNextEventForShift(todayInfo.dateStr, personalShift, config);
 	const personalIsOnboard = todayInfo.onboardShift === personalShift;
 	const nextChangeoverTides = getDayTides(todayInfo.nextChangeoverDate);
+	const daysRemaining = personalNext.daysUntil;
+	const countdownLabel = personalNext.type === "disembark" ? daysRemaining === 1 ? "Resta 1 dia para o fim do embarque" : `Restam ${daysRemaining} dias para o fim do embarque` : daysRemaining === 1 ? "Falta 1 dia para o embarque" : `Faltam ${daysRemaining} dias para o embarque`;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 		"aria-label": "Resumo operacional de hoje",
 		className: "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden",
@@ -14731,7 +14707,7 @@ function OverviewStrip({ todayInfo, myShift, config, onJumpToDate }) {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate",
-							children: myShift === "ALL" ? "Turno ativo" : `Meu turno · ${personalName}`
+							children: myShift === "ALL" ? `Turno ativo · ${personalName}` : `Meu turno · ${personalName}`
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-baseline justify-between gap-1.5",
@@ -14739,26 +14715,32 @@ function OverviewStrip({ todayInfo, myShift, config, onJumpToDate }) {
 								className: "text-base sm:text-xl xl:text-2xl font-semibold tracking-tight font-display text-slate-900 dark:text-slate-100 truncate",
 								children: todayInfo.isChangeover ? personalIsOnboard ? "Embarque" : "Desembarque" : personalIsOnboard ? "Embarcado" : "Folga"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-mono tabular-nums text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0",
-								children: [personalNext.daysUntil, "d"]
+								className: "font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0",
+								children: [daysRemaining, "d"]
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate",
-							children: [
-								personalNext.type === "disembark" ? "Desemb." : "Emb.",
-								" ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono tabular-nums text-slate-700 dark:text-slate-300",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "sm:hidden",
-										children: formatShortDateBR(personalNext.dateStr)
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "hidden sm:inline",
-										children: formatDateBR(personalNext.dateStr)
-									})]
-								})
-							]
+							className: "space-y-0.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300 leading-snug",
+								children: countdownLabel
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate",
+								children: [
+									personalNext.type === "disembark" ? "Desemb." : "Emb.",
+									" ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-mono tabular-nums text-slate-700 dark:text-slate-300",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "sm:hidden",
+											children: formatShortDateBR(personalNext.dateStr)
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "hidden sm:inline",
+											children: formatDateBR(personalNext.dateStr)
+										})]
+									})
+								]
+							})]
 						})
 					]
 				}),
@@ -14939,17 +14921,17 @@ function InstallGuideModal({ open, defaultTab, onClose }) {
 						className: "flex items-center gap-3 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 							src: "./pwa-192x192.png",
-							alt: "Ícone Escala TSI",
+							alt: "Ícone Setor de Operações — Turnos A e B",
 							className: "w-10 h-10 rounded-xl shrink-0 border border-slate-200 dark:border-slate-700"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "min-w-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 								id: "pwa-install-title",
 								className: "text-base font-semibold text-slate-900 dark:text-slate-100 truncate",
-								children: "Instalar Escala TSI"
+								children: "Setor de Operações — Turnos A e B"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-slate-500 dark:text-slate-400 truncate",
-								children: "Acesso rápido e offline na tela inicial"
+								children: "Instale na tela inicial para acesso rápido e offline"
 							})]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -15033,7 +15015,7 @@ function InstallGuideModal({ open, defaultTab, onClose }) {
 									}),
 									" ",
 									"no canto superior direito. O ícone ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Escala TSI" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Operações" }),
 									" aparecerá como aplicativo no seu iPhone."
 								]
 							})]
@@ -15177,13 +15159,13 @@ function PWAInstallBanner() {
 			className: "flex items-center gap-2.5 min-w-0",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 				src: "./pwa-192x192.png",
-				alt: "Escala TSI",
+				alt: "Setor de Operações — Turnos A e B",
 				className: "w-9 h-9 rounded-lg shrink-0 border border-slate-200 dark:border-slate-700"
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "min-w-0",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "text-xs font-semibold text-slate-900 dark:text-slate-100 truncate",
-					children: "Instalar Escala TSI"
+					children: "Setor de Operações — Turnos A e B"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "text-[11px] text-slate-500 dark:text-slate-400 truncate",
 					children: isIOS ? "Adicione à tela inicial do iPhone" : "Abra como app e acesse offline"
@@ -15398,7 +15380,6 @@ function App() {
 	});
 	const isDark = themePref === "dark" || themePref === "system" && systemDark;
 	const [activeView, setActiveView] = (0, import_react.useState)("calendar");
-	const [mobileMenuOpen, setMobileMenuOpen] = (0, import_react.useState)(false);
 	const [viewYear, setViewYear] = (0, import_react.useState)(() => Number(todayStr.slice(0, 4)));
 	const [viewMonth, setViewMonth] = (0, import_react.useState)(() => Number(todayStr.slice(5, 7)) - 1);
 	const [selectedDate, setSelectedDate] = (0, import_react.useState)(() => todayStr);
@@ -15453,7 +15434,6 @@ function App() {
 		setViewMonth(m);
 		setSelectedDate(dateStr);
 		setActiveView("calendar");
-		setMobileMenuOpen(false);
 	};
 	const handleJumpToday = () => {
 		const freshToday = getTodayISO();
@@ -15462,97 +15442,45 @@ function App() {
 		setViewMonth(Number(freshToday.slice(5, 7)) - 1);
 		setSelectedDate(freshToday);
 	};
-	const navItems = [{
-		id: "calendar",
-		label: "Calendário"
-	}, {
-		id: "year",
-		label: "Anual"
-	}];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
 				className: "sticky top-0 z-30 h-13 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200 dark:border-slate-800 no-print",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => setActiveView("calendar"),
+						className: "font-display text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap truncate min-w-0",
+						children: ["Setor de Operações", /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "hidden sm:inline font-medium text-slate-500 dark:text-slate-400",
+							children: [" ", "— Turnos A e B"]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 shrink-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
-							onClick: () => {
-								setActiveView("calendar");
-								setMobileMenuOpen(false);
-							},
-							className: "font-display text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0",
-							children: "Escala TSI"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-							"aria-label": "Navegação principal",
-							className: "hidden md:flex items-center gap-6 h-full",
-							children: navItems.map((item) => {
-								const active = activeView === item.id;
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => setActiveView(item.id),
-									className: `relative h-full inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${active ? "text-slate-900 dark:text-slate-100" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"}`,
-									children: [item.label, active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "absolute inset-x-0 bottom-0 h-0.5 bg-slate-900 dark:bg-slate-100",
-										"aria-hidden": "true"
-									})]
-								}, item.id);
-							})
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 shrink-0",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => setThemePref(isDark ? "light" : "dark"),
-									"aria-label": isDark ? "Mudar para tema claro" : "Mudar para tema escuro",
-									title: isDark ? "Mudar para tema claro" : "Mudar para tema escuro",
-									className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0",
-									children: isDark ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, {
-										className: "w-3.5 h-3.5 text-amber-400 shrink-0",
-										"aria-hidden": "true"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "hidden sm:inline",
-										children: "Claro"
-									})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, {
-										className: "w-3.5 h-3.5 text-slate-600 shrink-0",
-										"aria-hidden": "true"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "hidden sm:inline",
-										children: "Escuro"
-									})] })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => setMobileMenuOpen((v) => !v),
-									"aria-label": mobileMenuOpen ? "Fechar menu" : "Abrir menu",
-									"aria-expanded": mobileMenuOpen,
-									className: "md:hidden p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0",
-									children: mobileMenuOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, { className: "w-4 h-4" })
-								})
-							]
-						})
-					]
-				}), mobileMenuOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-					"aria-label": "Navegação móvel",
-					className: "md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2 flex items-center gap-2 overflow-x-auto",
-					children: navItems.map((item) => {
-						const active = activeView === item.id;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => {
-								setActiveView(item.id);
-								setMobileMenuOpen(false);
-							},
-							className: `px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${active ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"}`,
-							children: item.label
-						}, item.id);
-					})
-				})]
+							onClick: () => setThemePref(isDark ? "light" : "dark"),
+							"aria-label": isDark ? "Mudar para tema claro" : "Mudar para tema escuro",
+							title: isDark ? "Mudar para tema claro" : "Mudar para tema escuro",
+							className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0",
+							children: isDark ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, {
+								className: "w-3.5 h-3.5 text-amber-400 shrink-0",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "hidden sm:inline",
+								children: "Claro"
+							})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, {
+								className: "w-3.5 h-3.5 text-slate-600 shrink-0",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "hidden sm:inline",
+								children: "Escuro"
+							})] })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {})]
+					})]
+				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 				className: "flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-5 space-y-3 sm:space-y-5",
@@ -15560,11 +15488,11 @@ function App() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-xs no-print",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400",
+							className: "flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "font-medium text-slate-700 dark:text-slate-300",
-									children: "Escala TSI"
+									children: "Setor de Operações — Turnos A e B"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"aria-hidden": "true",
@@ -15586,7 +15514,26 @@ function App() {
 											")"
 										]
 									})
-								] })
+								] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+									"aria-label": "Navegação principal",
+									className: "inline-flex items-center gap-0.5 p-0.5 bg-slate-200/70 dark:bg-slate-800 rounded-lg",
+									children: [{
+										id: "calendar",
+										label: "Calendário"
+									}, {
+										id: "year",
+										label: "Anual"
+									}].map((item) => {
+										const active = activeView === item.id;
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setActiveView(item.id),
+											className: `px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${active ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 shadow-xs" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"}`,
+											children: item.label
+										}, item.id);
+									})
+								})
 							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-1.5",

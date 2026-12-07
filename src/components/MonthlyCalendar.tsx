@@ -312,7 +312,7 @@ export function MonthlyCalendar({
                   })()
                 ) : (
                   <div
-                    className={`text-[10px] sm:text-[11px] font-medium truncate ${
+                    className={`text-[9px] tracking-tighter sm:text-[11px] sm:tracking-normal font-medium whitespace-nowrap ${
                       dimmedByMyShift
                         ? 'text-slate-400 dark:text-slate-500'
                         : isB
@@ -320,16 +320,7 @@ export function MonthlyCalendar({
                         : 'text-blue-700 dark:text-blue-300 font-semibold'
                     }`}
                   >
-                    {dimmedByMyShift ? (
-                      'Folga'
-                    ) : (
-                      <>
-                        <span className="sm:hidden">{isB ? 'T. B' : 'T. A'}</span>
-                        <span className="hidden sm:inline">
-                          {isB ? shiftBName : shiftAName}
-                        </span>
-                      </>
-                    )}
+                    {dimmedByMyShift ? 'Folga' : isB ? shiftBName : shiftAName}
                   </div>
                 )}
               </div>

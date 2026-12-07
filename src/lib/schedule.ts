@@ -460,10 +460,10 @@ export function generateICS(
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Escala TSI//Operacional//PT-BR',
+    'PRODID:-//Setor de Operacoes//Turnos A e B//PT-BR',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:Escala TSI (${year})`,
+    `X-WR-CALNAME:Setor de Operações — Turnos A e B (${year})`,
   ];
 
   const toICSDate = (dateStr: string) => dateStr.replace(/-/g, '');
@@ -480,7 +480,7 @@ export function generateICS(
       `DTSTAMP:${nowStamp}`,
       `DTSTART;VALUE=DATE:${toICSDate(cycle.embarkDate)}`,
       `DTEND;VALUE=DATE:${toICSDate(cycle.disembarkDate)}`,
-      `SUMMARY:${shiftLabel} Embarcado (Escala TSI)`,
+      `SUMMARY:${shiftLabel} Embarcado (Setor de Operações)`,
       `DESCRIPTION:Embarque em ${formatDateBR(cycle.embarkDate)} e desembarque em ${formatDateBR(cycle.disembarkDate)} (Quinta-feira).`,
       'END:VEVENT'
     );
