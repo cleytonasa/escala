@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { MonthlyCalendar } from './components/MonthlyCalendar';
 import { OverviewStrip } from './components/OverviewStrip';
 import {
@@ -12,11 +12,9 @@ import {
   DEFAULT_CONFIG,
   MyShiftFilter,
   formatDateBR,
-  generateICS,
   getDaySchedule,
   getShiftName,
   getTodayISO,
-  triggerDownload,
 } from './lib/schedule';
 
 type ViewId = 'calendar' | 'year';
@@ -147,12 +145,6 @@ export default function App() {
     setSelectedDate(freshToday);
   };
 
-  const handleExportICS = () => {
-    const ics = generateICS(viewYear, myShift, config);
-    const suffix = myShift === 'ALL' ? 'A-e-B' : `Turno-${myShift}`;
-    triggerDownload(ics, `escala-tsi-${viewYear}-${suffix}.ics`, 'text/calendar;charset=utf-8;');
-  };
-
   const navItems: Array<{ id: ViewId; label: string }> = [
     { id: 'calendar', label: 'Calendário' },
     { id: 'year', label: 'Anual' },
@@ -228,16 +220,6 @@ export default function App() {
             </button>
 
             <PWAInstallButton />
-
-            <button
-              type="button"
-              onClick={handleExportICS}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Exportar .ics</span>
-              <span className="sm:hidden">.ics</span>
-            </button>
 
             <button
               type="button"

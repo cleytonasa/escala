@@ -14148,14 +14148,6 @@ function getDayTides(dateStr) {
 	parsedCache.set(dateStr, result);
 	return result;
 }
-function formatHeightM(height) {
-	return `${height.toFixed(2).replace(".", ",")}m`;
-}
-function formatTideSummaryInline(dateStr) {
-	const tides = getDayTides(dateStr);
-	if (!tides) return null;
-	return `Preamar: ${tides.preamares.map((e) => `${e.time} (${formatHeightM(e.height)})`).join(" / ")} | Baixa-mar: ${tides.baixamares.map((e) => `${e.time} (${formatHeightM(e.height)})`).join(" / ")}`;
-}
 function formatTideTimesShort(events) {
 	return events.map((e) => e.time).join(" · ");
 }
@@ -14404,47 +14396,6 @@ function getMonthGrid(year, monthIndex, config) {
 	}
 	return cells;
 }
-/**
-* Generates all 14-day boarding cycles that overlap with the selected year.
-*/
-function getYearCycles(year, config, todayStr = getTodayISO()) {
-	const jan1 = `${year}-01-01`;
-	const dec31 = `${year}-12-31`;
-	const hitch = Math.max(1, config.hitchDays);
-	let cursor = getDaySchedule(jan1, config).hitchStart;
-	const holidaysYear = getBrazilianHolidaysMap(year);
-	const holidaysPrev = getBrazilianHolidaysMap(year - 1);
-	const holidaysNext = getBrazilianHolidaysMap(year + 1);
-	const cycles = [];
-	let idx = 1;
-	while (cursor <= dec31) {
-		const info = getDaySchedule(cursor, config);
-		const embarkDate = info.hitchStart;
-		const disembarkDate = info.hitchEnd;
-		const cycleHolidays = [];
-		for (let d = 0; d < hitch; d++) {
-			const ds = addDays(embarkDate, d);
-			const y = Number(ds.slice(0, 4));
-			const h = (y === year ? holidaysYear : y === year - 1 ? holidaysPrev : holidaysNext).get(ds) ?? null;
-			if (h) cycleHolidays.push(h);
-		}
-		let status = "upcoming";
-		if (todayStr >= disembarkDate) status = "past";
-		else if (todayStr >= embarkDate && todayStr < disembarkDate) status = "active";
-		cycles.push({
-			id: `${embarkDate}-${info.onboardShift}`,
-			cycleNumber: idx++,
-			shift: info.onboardShift,
-			embarkDate,
-			disembarkDate,
-			durationDays: hitch,
-			holidays: cycleHolidays,
-			status
-		});
-		cursor = disembarkDate;
-	}
-	return cycles;
-}
 function getNextEventForShift(fromDateStr, shift, config) {
 	const info = getDaySchedule(fromDateStr, config);
 	if (info.onboardShift === shift) return {
@@ -14457,43 +14408,6 @@ function getNextEventForShift(fromDateStr, shift, config) {
 		dateStr: info.hitchEnd,
 		daysUntil: info.daysUntilNextChangeover
 	};
-}
-/**
-* Generates an RFC 5545 .ics calendar file for the given year & shift filter.
-*/
-function generateICS(year, shiftFilter, config) {
-	const cycles = getYearCycles(year, config).filter((c) => shiftFilter === "ALL" || c.shift === shiftFilter);
-	const nowStamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-	const lines = [
-		"BEGIN:VCALENDAR",
-		"VERSION:2.0",
-		"PRODID:-//Escala TSI//Operacional//PT-BR",
-		"CALSCALE:GREGORIAN",
-		"METHOD:PUBLISH",
-		`X-WR-CALNAME:Escala TSI (${year})`
-	];
-	const toICSDate = (dateStr) => dateStr.replace(/-/g, "");
-	for (const cycle of cycles) {
-		const shiftLabel = getShiftName(cycle.shift, config);
-		const embarkTides = formatTideSummaryInline(cycle.embarkDate);
-		const disembarkTides = formatTideSummaryInline(cycle.disembarkDate);
-		lines.push("BEGIN:VEVENT", `UID:escala14x14-periodo-${cycle.embarkDate}-${cycle.shift}@escala14x14.app`, `DTSTAMP:${nowStamp}`, `DTSTART;VALUE=DATE:${toICSDate(cycle.embarkDate)}`, `DTEND;VALUE=DATE:${toICSDate(cycle.disembarkDate)}`, `SUMMARY:${shiftLabel} Embarcado (Escala TSI)`, `DESCRIPTION:Embarque em ${formatDateBR(cycle.embarkDate)} e desembarque em ${formatDateBR(cycle.disembarkDate)} (Quinta-feira).`, "END:VEVENT");
-		lines.push("BEGIN:VEVENT", `UID:escala14x14-embarque-${cycle.embarkDate}-${cycle.shift}@escala14x14.app`, `DTSTAMP:${nowStamp}`, `DTSTART;VALUE=DATE:${toICSDate(cycle.embarkDate)}`, `DTEND;VALUE=DATE:${toICSDate(addDays(cycle.embarkDate, 1))}`, `SUMMARY:Embarque ${shiftLabel}`, `DESCRIPTION:Dia de troca às quintas-feiras. ${shiftLabel} embarca para período de ${cycle.durationDays} dias.${embarkTides ? `\\nMarés Areia Branca (TERMISA): ${embarkTides}` : ""}`, "END:VEVENT");
-		lines.push("BEGIN:VEVENT", `UID:escala14x14-desembarque-${cycle.disembarkDate}-${cycle.shift}@escala14x14.app`, `DTSTAMP:${nowStamp}`, `DTSTART;VALUE=DATE:${toICSDate(cycle.disembarkDate)}`, `DTEND;VALUE=DATE:${toICSDate(addDays(cycle.disembarkDate, 1))}`, `SUMMARY:Desembarque ${shiftLabel}`, `DESCRIPTION:Encerramento do período embarcado (${formatDateBR(cycle.embarkDate)} a ${formatDateBR(cycle.disembarkDate)}).${disembarkTides ? `\\nMarés Areia Branca (TERMISA): ${disembarkTides}` : ""}`, "END:VEVENT");
-	}
-	lines.push("END:VCALENDAR");
-	return lines.join("\r\n");
-}
-function triggerDownload(content, filename, mimeType) {
-	const blob = new Blob([content], { type: mimeType });
-	const url = URL.createObjectURL(blob);
-	const a = document.createElement("a");
-	a.href = url;
-	a.download = filename;
-	document.body.appendChild(a);
-	a.click();
-	document.body.removeChild(a);
-	URL.revokeObjectURL(url);
 }
 // node_modules/react/cjs/react-jsx-runtime.production.js
 /**
@@ -14765,7 +14679,6 @@ function OverviewStrip({ todayInfo, myShift, config, onJumpToDate }) {
 	const onboardName = getShiftName(todayInfo.onboardShift, config);
 	const offName = getShiftName(todayInfo.offShift, config);
 	const isBOnboard = todayInfo.onboardShift === "B";
-	const progressPercent = Math.min(100, Math.round(todayInfo.dayOfHitch / config.hitchDays * 100));
 	const personalShift = myShift === "ALL" ? todayInfo.onboardShift : myShift;
 	const personalName = getShiftName(personalShift, config);
 	const personalNext = getNextEventForShift(todayInfo.dateStr, personalShift, config);
@@ -14775,10 +14688,10 @@ function OverviewStrip({ todayInfo, myShift, config, onJumpToDate }) {
 		"aria-label": "Resumo operacional de hoje",
 		className: "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "grid grid-cols-2 xl:grid-cols-4",
+			className: "grid grid-cols-2 md:grid-cols-3",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-3 sm:p-4 xl:p-5 border-b border-r border-slate-200 dark:border-slate-800 xl:border-b-0 flex flex-col justify-between gap-1 sm:gap-2",
+					className: "p-3 sm:p-4 xl:p-5 border-b border-r border-slate-200 dark:border-slate-800 md:border-b-0 flex flex-col justify-between gap-1 sm:gap-2",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate",
@@ -14814,7 +14727,7 @@ function OverviewStrip({ todayInfo, myShift, config, onJumpToDate }) {
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-3 sm:p-4 xl:p-5 border-b border-slate-200 dark:border-slate-800 xl:border-b-0 xl:border-r xl:order-3 flex flex-col justify-between gap-1 sm:gap-2",
+					className: "p-3 sm:p-4 xl:p-5 border-b border-slate-200 dark:border-slate-800 md:border-b-0 md:order-3 flex flex-col justify-between gap-1 sm:gap-2",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate",
@@ -14850,7 +14763,7 @@ function OverviewStrip({ todayInfo, myShift, config, onJumpToDate }) {
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "col-span-2 md:col-span-1 p-3 sm:p-4 xl:p-5 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 xl:order-2 flex flex-col justify-between gap-1 sm:gap-2",
+					className: "col-span-2 md:col-span-1 p-3 sm:p-4 xl:p-5 md:border-r border-slate-200 dark:border-slate-800 md:order-2 flex flex-col justify-between gap-1 sm:gap-2",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between gap-2",
@@ -14915,47 +14828,6 @@ function OverviewStrip({ todayInfo, myShift, config, onJumpToDate }) {
 									formatTideTimesShort(nextChangeoverTides.baixamares)
 								] })]
 							})]
-						})
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "col-span-2 md:col-span-1 p-3 sm:p-4 xl:p-5 xl:order-4 flex flex-col justify-between gap-1.5 sm:gap-2",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center justify-between text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Evolução" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-mono tabular-nums text-slate-700 dark:text-slate-300",
-								children: [progressPercent, "%"]
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 sm:block sm:py-1.5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "sm:hidden font-mono tabular-nums text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap",
-									children: formatShortDateBR(todayInfo.hitchStart)
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "h-2 sm:h-2.5 flex-1 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden",
-									role: "progressbar",
-									"aria-valuenow": todayInfo.dayOfHitch,
-									"aria-valuemin": 1,
-									"aria-valuemax": config.hitchDays,
-									"aria-label": `Dia ${todayInfo.dayOfHitch} de ${config.hitchDays} da quinzena`,
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: `h-full rounded-full transition-transform duration-200 ${isBOnboard ? "bg-amber-600 dark:bg-amber-500" : "bg-blue-600 dark:bg-blue-500"}`,
-										style: { width: `${progressPercent}%` }
-									})
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "sm:hidden font-mono tabular-nums text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap",
-									children: formatShortDateBR(todayInfo.hitchEnd)
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "hidden sm:flex items-center justify-between text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Emb. ", formatShortDateBR(todayInfo.hitchStart)] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Des. ", formatShortDateBR(todayInfo.hitchEnd)] })]
 						})
 					]
 				})
@@ -15590,11 +15462,6 @@ function App() {
 		setViewMonth(Number(freshToday.slice(5, 7)) - 1);
 		setSelectedDate(freshToday);
 	};
-	const handleExportICS = () => {
-		const ics = generateICS(viewYear, myShift, config);
-		const suffix = myShift === "ALL" ? "A-e-B" : `Turno-${myShift}`;
-		triggerDownload(ics, `escala-tsi-${viewYear}-${suffix}.ics`, "text/calendar;charset=utf-8;");
-	};
 	const navItems = [{
 		id: "calendar",
 		label: "Calendário"
@@ -15659,22 +15526,6 @@ function App() {
 									})] })
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: handleExportICS,
-									className: "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "hidden sm:inline",
-											children: "Exportar .ics"
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "sm:hidden",
-											children: ".ics"
-										})
-									]
-								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setMobileMenuOpen((v) => !v),
