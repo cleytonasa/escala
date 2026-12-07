@@ -280,7 +280,7 @@ export function PWAInstallBanner() {
         <div
           role="region"
           aria-label="Instalar aplicativo"
-          className="fixed bottom-3 inset-x-3 sm:left-auto sm:right-5 sm:max-w-sm z-40 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg p-3 flex items-center justify-between gap-3 no-print"
+          className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 sm:left-auto sm:right-5 sm:max-w-sm z-40 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg p-3 flex items-center justify-between gap-3 no-print"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <img

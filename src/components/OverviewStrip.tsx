@@ -111,7 +111,7 @@ export function OverviewStrip({
         <div className="col-span-2 md:col-span-1 p-3 sm:p-4 xl:p-5 md:border-r border-slate-200 dark:border-slate-800 md:order-2 flex flex-col justify-between gap-1 sm:gap-2">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
-              Próxima troca
+              Próxima troca de turno
             </span>
             <span className="sm:hidden font-mono tabular-nums text-xs font-medium text-slate-700 dark:text-slate-300">
               {todayInfo.daysUntilNextChangeover === 1

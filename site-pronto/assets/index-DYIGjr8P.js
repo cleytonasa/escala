@@ -14751,7 +14751,7 @@ function OverviewStrip({ todayInfo, myShift, config, onJumpToDate }) {
 							className: "flex items-center justify-between gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400",
-								children: "Próxima troca"
+								children: "Próxima troca de turno"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "sm:hidden font-mono tabular-nums text-xs font-medium text-slate-700 dark:text-slate-300",
 								children: todayInfo.daysUntilNextChangeover === 1 ? "Amanhã" : `Em ${todayInfo.daysUntilNextChangeover} dias`
@@ -15154,7 +15154,7 @@ function PWAInstallBanner() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [shouldShow && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		role: "region",
 		"aria-label": "Instalar aplicativo",
-		className: "fixed bottom-3 inset-x-3 sm:left-auto sm:right-5 sm:max-w-sm z-40 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg p-3 flex items-center justify-between gap-3 no-print",
+		className: "fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 sm:left-auto sm:right-5 sm:max-w-sm z-40 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg p-3 flex items-center justify-between gap-3 no-print",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex items-center gap-2.5 min-w-0",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
@@ -15417,6 +15417,8 @@ function App() {
 	}, []);
 	(0, import_react.useEffect)(() => {
 		document.documentElement.classList.toggle("dark", isDark);
+		const metaTheme = document.querySelector("meta[name=\"theme-color\"]");
+		if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0f172a" : "#ffffff");
 		try {
 			localStorage.setItem(STORAGE_KEYS.theme, themePref);
 		} catch {}
@@ -15443,12 +15445,12 @@ function App() {
 		setSelectedDate(freshToday);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col",
+		className: "min-h-screen pb-[env(safe-area-inset-bottom)] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-				className: "sticky top-0 z-30 h-13 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200 dark:border-slate-800 no-print",
+				className: "sticky top-0 z-30 pt-[env(safe-area-inset-top)] bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200 dark:border-slate-800 no-print",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4",
+					className: "max-w-7xl mx-auto h-13 px-4 sm:px-6 flex items-center justify-between gap-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setActiveView("calendar"),
@@ -15464,7 +15466,7 @@ function App() {
 							onClick: () => setThemePref(isDark ? "light" : "dark"),
 							"aria-label": isDark ? "Mudar para tema claro" : "Mudar para tema escuro",
 							title: isDark ? "Mudar para tema claro" : "Mudar para tema escuro",
-							className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0",
+							className: "inline-flex items-center justify-center gap-1.5 min-h-[36px] min-w-[36px] px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 touch-manipulation",
 							children: isDark ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, {
 								className: "w-3.5 h-3.5 text-amber-400 shrink-0",
 								"aria-hidden": "true"
